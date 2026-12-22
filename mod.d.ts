@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,19 +16,11 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
 
-// MODULES //
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@main/index.d.ts"/>
 
-var numelDimension = require( '@stdlib/ndarray-base-numel-dimension' );
-var getStride = require( '@stdlib/ndarray-base-stride' );
-var getOffset = require( '@stdlib/ndarray-base-offset' );
-var getData = require( '@stdlib/ndarray-base-data-buffer' );
-var ndarraylike2scalar = require( '@stdlib/ndarray-base-ndarraylike2scalar' );
-var strided = require( '@stdlib/stats-strided-dstdevtk' ).ndarray;
-
-
-// MAIN //
+import { float64ndarray, typedndarray } from '@stdlib/types/ndarray';
 
 /**
 * Computes the standard deviation of a one-dimensional double-precision floating-point ndarray using a one-pass textbook algorithm.
@@ -40,31 +32,22 @@ var strided = require( '@stdlib/stats-strided-dstdevtk' ).ndarray;
 *     -   a one-dimensional input ndarray.
 *     -   a zero-dimensional ndarray specifying the degrees of freedom adjustment.
 *
-* @param {ArrayLikeObject<Object>} arrays - array-like object containing ndarrays
-* @returns {number} standard deviation
+* @param arrays - array-like object containing ndarrays
+* @returns standard deviation
 *
 * @example
 * var Float64Vector = require( '@stdlib/ndarray-vector-float64' );
 * var Float64Tensor0D = require( '@stdlib/ndarray-tensor0d-float64' );
 *
 * var x = new Float64Vector( [ 1.0, -2.0, 2.0 ] );
-*
 * var correction = new Float64Tensor0D( 1.0 );
 *
 * var v = dstdevtk( [ x, correction ] );
 * // returns ~2.0817
 */
-function dstdevtk( arrays ) {
-	var correction;
-	var x;
-
-	x = arrays[ 0 ];
-	correction = ndarraylike2scalar( arrays[ 1 ] );
-
-	return strided( numelDimension( x, 0 ), correction, getData( x ), getStride( x, 0 ), getOffset( x ) ); // eslint-disable-line max-len
-}
+declare function dstdevtk( arrays: [ float64ndarray, typedndarray<number> ] ): number;
 
 
 // EXPORTS //
 
-module.exports = dstdevtk;
+export = dstdevtk;
